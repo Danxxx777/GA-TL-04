@@ -1,0 +1,31 @@
+\subsection{Evaluaciones del SSDC}
+\textbf{Responsable:} Byron Daniel Loor Mendoza.
+El contrato de \texttt{ms-evaluacion} del equipo CGLS contempla consultar el
+total, actualizar criterios y obtener el ranking por convocatoria. Para este
+taller se propone la relación
+\texttt{evaluaciones(id, convocatoria\_id, postulacion\_id, puntaje\_total)}.
+\texttt{id} es la clave primaria lógica y \texttt{convocatoria\_id} es
+obligatorio e inmutable. Se propone una evaluación por postulación dentro de su
+convocatoria. El total queda pendiente (\texttt{NULL}) al crear la evaluación
+y se actualiza en la misma transacción que los
+criterios cuando se recalcula el puntaje.
+
+\paragraph{Carga estimada en hora pico.}
+Los orígenes son nodos de aplicación propuestos. Las tasas son estimaciones
+de diseño en operaciones por minuto.
+\begin{center}
+\small
+\begin{tabular}{@{}llrl@{}}
+Tipo & Operación sobre evaluaciones & op/min & Origen \\ \hline
+Consulta & Ranking paginado por convocatoria & 24 & N1, coordinación \\
+Consulta & Total de una evaluación por ID & 18 & N2, comité \\
+Consulta & Total por convocatoria y postulación & 12 & N2, comité \\
+Escritura & Actualizar total al guardar criterios & 8 & N2, comité \\
+Escritura & Crear evaluación al iniciar la revisión & 4 & N2, comité \\
+\end{tabular}
+\end{center}
+
+El ranking, la consulta por ID y la actualización de criterios se basan en el
+contrato del SSDC. La consulta por postulación y el alta inicial son
+operaciones internas propuestas. El ranking excluye los totales pendientes y
+usa el ID de evaluación para ordenar de forma estable los empates.
