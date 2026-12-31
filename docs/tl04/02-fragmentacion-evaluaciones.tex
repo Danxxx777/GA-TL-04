@@ -1,0 +1,23 @@
+\paragraph{Fragmentación horizontal por convocatoria.}
+Sea \(E\) la tabla y \(b(c)\) el valor numérico del primer dígito
+hexadecimal del UUID de convocatoria. Se propone
+\(E_0=\sigma_{0\leq b(c)\leq7}(E)\) y
+\(E_1=\sigma_{8\leq b(c)\leq15}(E)\). El predicado SQL usa
+\texttt{left(convocatoria\_id::text, 1) IN (...)} con los conjuntos
+\(\{0,1,2,3,4,5,6,7\}\) y \(\{8,9,a,b,c,d,e,f\}\), respectivamente.
+La columna \texttt{convocatoria\_id} es de tipo \texttt{UUID NOT NULL}.
+Así, un ranking
+por convocatoria consulta un solo fragmento. Para búsquedas que solo
+traen el ID de evaluación, el servicio consulta ambos fragmentos mientras
+carezca de un directorio de enrutamiento por ID. La creación obtiene
+la convocatoria de la postulación antes de elegir el fragmento.
+
+\paragraph{Corrección.}
+\textbf{Completitud:} todo UUID obligatorio empieza con uno de los
+16 dígitos cubiertos por ambos predicados.
+\textbf{Disyunción:} los dos conjuntos de dígitos son disjuntos.
+\textbf{Reconstrucción:} ambos fragmentos conservan todas las columnas y
+cada fila pertenece exactamente a uno. Por tanto,
+\(E=E_0\cup E_1\). En SQL, \texttt{UNION ALL} recupera cada fila con sus
+cuatro columnas y conserva su multiplicidad. La reconstrucción usa una
+copia de cada fragmento.
