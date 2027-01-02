@@ -1,0 +1,40 @@
+\subsection{Asignación y replicación de evaluaciones}
+
+Para la tabla \texttt{evaluaciones} se mantienen los dos fragmentos
+horizontales definidos previamente. La asignación utiliza cuatro nodos
+lógicos de base de datos. Cada fragmento tiene un nodo líder y una réplica
+síncrona.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llllll@{}}
+Fragmento & Predicado & Líder & Réplica & Copias & Modo \\ \hline
+\texttt{evaluaciones\_0} &
+\texttt{0--7} & N1 & N3 & 2 & Síncrono \\
+\texttt{evaluaciones\_1} &
+\texttt{8--f} & N2 & N4 & 2 & Síncrono \\
+\end{tabular}
+\end{center}
+
+El nodo N1 almacena el fragmento
+\texttt{evaluaciones\_0}, cuyos valores de \texttt{convocatoria\_id}
+comienzan con los dígitos hexadecimales de 0 a 7. Su réplica síncrona se
+encuentra en N3. El nodo N2 almacena el fragmento
+\texttt{evaluaciones\_1}, cuyos valores comienzan con los dígitos de 8 a
+\texttt{f}. Su réplica síncrona se encuentra en N4.
+
+Una escritura se confirma únicamente cuando el nodo líder y su réplica
+síncrona han registrado el cambio. Por ejemplo, una actualización de
+\texttt{evaluaciones\_0} se procesa en N1 y se confirma después de que N3
+también la haya persistido. El mismo procedimiento se aplica entre N2 y
+N4 para \texttt{evaluaciones\_1}. Esta política evita que una lectura
+obtenga un puntaje antiguo desde una réplica desactualizada.
+
+Si N1 falla, N3 se promueve como líder de
+\texttt{evaluaciones\_0}. Si N2 falla, N4 se promueve como líder de
+\texttt{evaluaciones\_1}. Las lecturas pueden continuar en el nodo
+promovido. Las nuevas escrituras se pausan cuando no existe una réplica
+sincronizada disponible, porque el negocio requiere conservar la
+consistencia de los puntajes oficiales. Cuando el nodo fallido regresa,
+primero debe sincronizarse completamente antes de volver a operar como
+réplica.
