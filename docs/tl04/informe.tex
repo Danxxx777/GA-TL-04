@@ -1,0 +1,35 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage[backend=bibtex,style=ieee]{biblatex}
+\addbibresource{referencias.bib}
+
+\title{GA-TL-04\\Esquema de fragmentación y replicación de BDD}
+\author{Equipo CGLS \\ Aplicaciones Distribuidas}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Carga de trabajo y fragmentación}
+\input{01-evaluaciones.tex}
+\input{02-fragmentacion-evaluaciones.tex}
+
+\section{Distribución y comportamiento ante fallos}
+\input{03-asignacion-replicacion-evaluaciones.tex}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth,height=0.26\textheight,keepaspectratio]{figuras/diagrama-asignacion-replicacion-evaluaciones.png}
+  \caption{Asignación de los fragmentos de evaluaciones y sus réplicas.}
+\end{figure}
+
+\input{04-cap-pacelc-evaluaciones.tex}
+\input{aportes.tex}
+\printbibliography[title={Referencias}]
+
+\end{document}

@@ -1,0 +1,25 @@
+\subsection{CAP y PACELC}
+
+La decisión se aplica a las lecturas y escrituras de los puntajes oficiales.
+CAP describe la elección durante una partición y PACELC también considera
+el costo de coordinación con la red sana \cite{gilbert2002,abadi2012}.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+Tabla & Durante una partición & Con la red sana \\ \hline
+\texttt{evaluaciones}
+& \textbf{Consistencia (C).} Si se corta el enlace N1--N3 o N2--N4,
+el fragmento afectado deja de confirmar cambios. Solo el líder autorizado
+sirve puntajes oficiales. Si no se puede asegurar un líder único, se pausa
+la lectura de ese fragmento hasta resolver el aislamiento.
+& \textbf{Consistencia (C).} El líder espera a que la réplica persista el
+cambio antes de confirmarlo. El comité acepta esa latencia para que un
+puntaje confirmado no desaparezca al recuperar el servicio y el ranking
+se genere con los cambios confirmados. \\
+\end{tabularx}
+\end{center}
+
+El diseño combina fragmentación horizontal y replicación por fragmento
+\cite{ozsu2020}. Un fallo en un par de nodos permite seguir operando en el otro
+par, siempre que sus dos nodos y su enlace estén disponibles.

@@ -27,12 +27,14 @@ Una escritura se confirma únicamente cuando el nodo líder y su réplica
 síncrona han registrado el cambio. Por ejemplo, una actualización de
 \texttt{evaluaciones\_0} se procesa en N1 y se confirma después de que N3
 también la haya persistido. El mismo procedimiento se aplica entre N2 y
-N4 para \texttt{evaluaciones\_1}. Esta política evita que una lectura
-obtenga un puntaje antiguo desde una réplica desactualizada.
+N4 para \texttt{evaluaciones\_1}. La confirmación síncrona protege las
+escrituras confirmadas. Las lecturas oficiales se atienden en el líder
+autorizado para evitar servir un puntaje que la réplica aún no ha aplicado.
 
 Si N1 falla, N3 se promueve como líder de
 \texttt{evaluaciones\_0}. Si N2 falla, N4 se promueve como líder de
-\texttt{evaluaciones\_1}. Las lecturas pueden continuar en el nodo
+\texttt{evaluaciones\_1}. La promoción requiere aislar al líder anterior
+y aplicar los cambios confirmados antes de reanudar las lecturas en el nodo
 promovido. Las nuevas escrituras se pausan cuando no existe una réplica
 sincronizada disponible, porque el negocio requiere conservar la
 consistencia de los puntajes oficiales. Cuando el nodo fallido regresa,
